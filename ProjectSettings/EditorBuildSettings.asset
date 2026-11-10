@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Menu.unity
+    guid: a7fec7e97abb10dfa90760b19813fa31
+  - enabled: 1
+    path: Assets/Scenes/Concepto.unity
+    guid: 5c0f79fba86f1538da5322d3a5cea616
+  - enabled: 1
+    path: Assets/Scenes/Sokoban.unity
+    guid: 9642e8a2cf96bf72b93508f5db087eda
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

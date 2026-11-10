@@ -1,0 +1,109 @@
+/* Estilo cozy tipo Animal Crossing: paneles crema muy redondeados, borde menta, texto café y acentos cálidos. */
+.pantalla { flex-grow: 1; }
+.panel {
+    background-color: rgba(255, 249, 235, 0.95);
+    border-radius: 26px;
+    border-width: 4px;
+    border-color: rgb(166, 214, 150);
+    padding: 10px 18px;
+    color: rgb(98, 78, 60);
+    -unity-font-style: bold;
+}
+.arriba-izquierda { position: absolute; left: 18px; top: 16px; }
+.titulo { font-size: 26px; margin-bottom: 4px; color: rgb(98, 78, 60); -unity-font-style: bold; }
+.ayuda { font-size: 15px; color: rgb(140, 118, 96); -unity-font-style: normal; }
+.fila { flex-direction: row; align-items: center; flex-wrap: wrap; }
+
+/* Mochila (materiales) arriba a la derecha */
+.mochila { position: absolute; right: 18px; top: 16px; min-width: 220px; align-items: flex-start; }
+.mochila:hover { border-color: rgb(120, 190, 110); background-color: rgb(255, 252, 244); }
+.contador { flex-direction: row; align-items: center; margin: 2px 8px 2px 0; }
+.icono-chico { width: 34px; height: 34px; }
+.cuenta { font-size: 19px; margin-left: 2px; color: rgb(98, 78, 60); }
+.cuenta.alcanza { color: rgb(70, 150, 70); }
+.cuenta.falta { color: rgb(205, 85, 75); }
+
+/* Barra rápida de 9 casillas abajo al centro (1-9) */
+.barra {
+    position: absolute; bottom: 18px; align-self: center; flex-direction: row;
+    background-color: rgba(255, 249, 235, 0.9); border-radius: 30px; padding: 8px 10px;
+    border-width: 4px; border-color: rgb(166, 214, 150);
+}
+.casilla {
+    width: 76px; height: 76px; margin: 0 4px; border-radius: 22px; border-width: 3px;
+    border-color: rgb(225, 214, 196); background-color: rgb(255, 253, 247); align-items: center; justify-content: center;
+    transition-property: scale, background-color; transition-duration: 0.12s;
+}
+.casilla:hover { border-color: rgb(166, 214, 150); }
+.casilla.elegida { border-color: rgb(244, 176, 90); background-color: rgb(255, 238, 205); scale: 1.1 1.1; }
+.casilla.pulso { scale: 1.25 1.25; background-color: rgb(214, 245, 200); }
+.numero { position: absolute; left: 7px; top: 3px; font-size: 14px; color: rgb(170, 150, 128); -unity-font-style: bold; }
+.mochila.brilla { border-color: rgb(250, 196, 80); background-color: rgb(255, 244, 214); scale: 1.06 1.06; transition-duration: 0.4s; }
+.tesoros { font-size: 16px; color: rgb(196, 140, 40); -unity-font-style: bold; margin-top: 2px; }
+.oculto { display: none; }
+.durabilidad { position: absolute; left: 8px; right: 8px; bottom: 5px; height: 6px; flex-direction: row; }
+.uso { flex-grow: 1; margin: 0 1px; border-radius: 3px; background-color: rgb(120, 200, 110); }
+.uso.gastado { background-color: rgb(220, 210, 196); }
+.cantidad { position: absolute; right: 8px; bottom: 3px; font-size: 16px; color: rgb(98, 78, 60); -unity-font-style: bold; }
+.icono { width: 58px; height: 58px; }
+.icono.falta { opacity: 0.22; }
+.volando { position: absolute; width: 64px; height: 64px; }
+
+/* Crafteo con tarjetas, centrado arriba de la barra */
+.crafteo {
+    position: absolute; align-self: center; bottom: 130px; padding: 14px 20px;
+    opacity: 0; translate: 0 30px; visibility: hidden;
+    transition-property: opacity, translate; transition-duration: 0.22s;
+}
+.crafteo.abierto { opacity: 1; translate: 0 0; visibility: visible; }
+.cabecera { flex-direction: row; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+.cabecera .ayuda { margin-left: 18px; }
+.tarjetas { flex-direction: row; }
+.tarjeta {
+    width: 210px; margin: 0 8px; padding: 12px; border-radius: 24px; border-width: 4px;
+    border-color: rgb(225, 214, 196); background-color: rgb(255, 253, 247); align-items: center;
+    transition-property: scale, border-color; transition-duration: 0.12s;
+}
+.tarjeta.elegida { border-color: rgb(244, 176, 90); scale: 1.05 1.05; }
+.tarjeta.bloqueada .icono-grande { opacity: 0.45; }
+.icono-grande { width: 96px; height: 96px; }
+.nombre { font-size: 22px; margin: 4px 0; color: rgb(98, 78, 60); -unity-font-style: bold; }
+.tarjeta .fila { justify-content: center; margin-bottom: 8px; }
+.boton-craftear {
+    background-color: rgb(134, 199, 122); color: white; border-radius: 18px; border-width: 0;
+    padding: 8px 16px; font-size: 18px; -unity-font-style: bold; width: 160px;
+}
+.boton-craftear:hover { background-color: rgb(150, 214, 138); }
+.boton-craftear:disabled { background-color: rgb(222, 214, 202); color: rgb(150, 136, 120); opacity: 1; }
+
+/* Indicación contextual y avisos */
+.indicacion {
+    position: absolute; bottom: 124px; align-self: center; font-size: 22px;
+    background-color: rgba(98, 78, 60, 0.88); color: rgb(255, 249, 235); border-radius: 22px;
+    padding: 8px 22px; -unity-font-style: bold; opacity: 0; transition-property: opacity; transition-duration: 0.15s;
+}
+.indicacion.visible { opacity: 1; }
+.aviso {
+    position: absolute; top: 120px; align-self: center; font-size: 24px;
+    background-color: rgba(255, 249, 235, 0.97); border-radius: 26px; border-width: 4px; border-color: rgb(244, 190, 120);
+    padding: 10px 26px; color: rgb(98, 78, 60); -unity-font-style: bold;
+    opacity: 0; translate: 0 -10px; transition-property: opacity, translate; transition-duration: 0.2s;
+}
+.aviso.visible { opacity: 1; translate: 0 0; }
+
+/* Menú de inicio */
+.menu { position: absolute; left: 80px; top: 120px; width: 520px; align-items: stretch; }
+.menu .titulo { font-size: 54px; -unity-text-align: middle-center; }
+.subtitulo { font-size: 22px; -unity-text-align: middle-center; color: rgb(130, 110, 90); margin-bottom: 14px; }
+.opcion {
+    background-color: rgb(134, 199, 122); color: white; border-radius: 26px; border-width: 0;
+    padding: 12px 20px; margin: 6px 0; font-size: 24px; -unity-font-style: bold;
+}
+.personajes { position: absolute; right: 80px; bottom: 80px; width: 340px; align-items: center; }
+.personajes .fila { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+.flecha { width: 56px; height: 56px; font-size: 26px; border-radius: 28px; background-color: rgb(150, 214, 138); border-width: 0; color: rgb(70, 60, 50); }
+.flecha:hover { background-color: rgb(171, 226, 160); scale: 1.08 1.08; }
+.nombre-personaje { font-size: 30px; -unity-font-style: bold; color: rgb(98, 78, 60); }
+.opcion:hover { background-color: rgb(150, 214, 138); scale: 1.03 1.03; }
+.opcion.secundaria { background-color: rgb(171, 196, 222); }
+.opcion.secundaria:hover { background-color: rgb(189, 212, 235); }
